@@ -8,14 +8,16 @@ An AI-assisted software engineering capstone: a full-stack TypeScript applicatio
 
 ## Tech Stack
 
-- **Language:** TypeScript (strict mode)
-- **Runtime:** Node.js 20+ (LTS)
-- **Backend:** Express with RESTful API design
-- **Frontend:** React 18+ with Vite
-- **Database:** PostgreSQL with Prisma ORM
-- **Validation:** Zod for runtime schema validation
-- **Testing:** Vitest (unit/integration), React Testing Library (components)
-- **Linting/Formatting:** ESLint + Prettier
+| Layer | Technology |
+| --- | --- |
+| Language | TypeScript (strict mode) |
+| Runtime | Node.js 20+ (LTS) |
+| Backend | Express with RESTful API design |
+| Frontend | React 18+ with Vite |
+| Database | PostgreSQL with Prisma ORM |
+| Validation | Zod for runtime schema validation |
+| Testing | Vitest (unit/integration), React Testing Library (components) |
+| Linting/Formatting | ESLint + Prettier |
 
 ## Directory Layout
 
@@ -26,6 +28,7 @@ src/
 └── shared/          # Types, constants, and utilities used by both sides
 tests/               # Cross-cutting integration and E2E tests
 docs/                # Architecture decisions and design documents
+prisma/              # Database schema and migrations
 ```
 
 ## Coding Conventions
@@ -70,42 +73,126 @@ docs/                # Architecture decisions and design documents
 - Schema changes go through Prisma migrations — never edit the database manually.
 - Keep business logic out of route handlers; query through service functions.
 
-## Testing
+### Testing
 
 - Write tests for business logic, API endpoints, and non-trivial UI behavior.
 - Test file naming: `*.test.ts` or `*.test.tsx`, colocated or under `tests/`.
 - Prefer testing behavior over implementation details.
 - Mock external services (database, APIs) in unit tests; use a test database for integration tests.
 
-## Error Handling
+### Error Handling
 
 - Never swallow errors silently.
 - Log errors with enough context for debugging (request ID, user action, stack trace in dev).
 - Return user-safe messages in API responses; keep internal details in server logs.
 
-## Git and Commits
+## Git Conventions
 
-- Branch naming: `feature/`, `fix/`, `docs/`, `refactor/` prefixes.
-- Commit messages: imperative mood, concise subject line (< 72 chars).
-  - Examples: `Add user registration endpoint`, `Fix pagination off-by-one error`
+### Branch Naming
+
+Use descriptive prefixes:
+
+| Prefix | Use case |
+| --- | --- |
+| `feature/` | New functionality |
+| `fix/` | Bug fixes |
+| `docs/` | Documentation only |
+| `refactor/` | Code restructuring without behavior change |
+| `test/` | Test additions or fixes |
+| `chore/` | Tooling, dependencies, CI |
+
+Examples: `feature/user-auth`, `fix/pagination-offset`, `docs/api-reference`
+
+### Conventional Commits
+
+All commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+**Types:**
+
+| Type | When to use |
+| --- | --- |
+| `feat` | A new feature |
+| `fix` | A bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting, missing semicolons (no logic change) |
+| `refactor` | Code change that neither fixes a bug nor adds a feature |
+| `test` | Adding or correcting tests |
+| `chore` | Maintenance, dependencies, tooling |
+| `perf` | Performance improvement |
+| `ci` | CI/CD configuration changes |
+
+**Rules:**
+
+- Use imperative mood in the subject: `Add user endpoint`, not `Added` or `Adds`.
+- Keep the subject line under 72 characters.
+- Do not capitalize the first letter after the type prefix.
+- No trailing period on the subject line.
 - One logical change per commit.
 
-## AI-Assisted Development Guidelines
+**Examples:**
 
-When generating or modifying code in this project:
+```
+feat(auth): add JWT login endpoint
+fix(api): correct pagination off-by-one error
+docs: update setup instructions in README
+refactor(server): extract user service from route handler
+test(auth): add unit tests for token validation
+chore(deps): upgrade vitest to v2
+```
 
-1. **Read before writing** — inspect existing files to match conventions.
-2. **Minimize scope** — change only what the task requires.
-3. **No secrets** — never commit API keys, tokens, or credentials.
-4. **Review generated code** — treat AI output as a draft requiring human review.
-5. **Run checks** — lint and test after substantive changes.
-6. **Document non-obvious decisions** — add brief comments or ADR entries when trade-offs matter.
+**Breaking changes** — append `!` after the type/scope or add a `BREAKING CHANGE:` footer:
+
+```
+feat(api)!: rename /users to /accounts
+
+BREAKING CHANGE: the /users endpoint has been renamed to /accounts
+```
+
+## AI Assistant Instructions
+
+When generating or modifying code in this project, follow these rules:
+
+### Before Writing Code
+
+1. **Read before writing** — inspect existing files to match conventions, imports, and patterns.
+2. **Understand scope** — clarify what the task requires; do not expand beyond it.
+3. **Check dependencies** — use libraries already in the project; do not add new ones without justification.
+
+### While Writing Code
+
+4. **Minimize scope** — change only what the task requires; avoid drive-by refactors.
+5. **Match existing style** — naming, file structure, error shapes, and test patterns must be consistent.
+6. **No secrets** — never commit API keys, tokens, or credentials; use environment variables.
+7. **Validate inputs** — use Zod schemas on all API boundaries.
+8. **Handle errors explicitly** — no silent catches; log with context, return safe messages to clients.
+
+### After Writing Code
+
+9. **Review generated code** — treat AI output as a draft requiring human review.
+10. **Run checks** — lint and test after substantive changes (`npm run lint`, `npm run test`).
+11. **Document non-obvious decisions** — add brief comments or ADR entries in `docs/` when trade-offs matter.
+
+### What Not to Do
+
+- Do not edit the database directly — use Prisma migrations.
+- Do not add abstractions for one-time use.
+- Do not create commits unless explicitly asked.
+- Do not push to remote unless explicitly asked.
+- Do not skip type safety (`any`, unchecked casts) to save time.
 
 ## Environment Variables
 
 Sensitive configuration lives in `.env` (gitignored). Reference `.env.example` for required keys. Never hardcode secrets in source files.
 
-## Commands (once configured)
+## Commands
 
 ```bash
 npm run dev          # Start dev servers (client + server)

@@ -1,6 +1,8 @@
 # Dependencies
 node_modules/
 jspm_packages/
+.pnp
+.pnp.js
 
 # Build output
 dist/
@@ -42,6 +44,7 @@ coverage/
 test-results/
 playwright-report/
 playwright/.cache/
+vitest.config.*.timestamp-*
 
 # IDE and editors
 .idea/
@@ -56,22 +59,30 @@ playwright/.cache/
 .DS_Store
 Thumbs.db
 Desktop.ini
+ehthumbs.db
 
 # Optional npm cache
 .npm
 
-# Optional eslint cache
+# Optional eslint/stylelint cache
 .eslintcache
-
-# Optional stylelint cache
 .stylelintcache
 
 # Prisma
 prisma/*.db
 prisma/*.db-journal
 
-# Misc
-*.pem
-*.key
+# Deployment / hosting
 .vercel
 .netlify
+
+# Secrets and keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary files
+tmp/
+temp/
+*.tmp
