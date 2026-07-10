@@ -156,20 +156,37 @@ Open an issue with:
 - Expected vs. actual behavior
 - Your environment (OS, Node.js version)
 
-## Future Enhancements
+## Future Roadmap
 
-Planned improvements beyond the initial MVP:
+Planned milestones as the project evolves from scaffold to production-ready application:
 
-| Area | Enhancement |
-| --- | --- |
-| **Authentication** | User registration, login, and session or JWT-based auth |
-| **API design** | Versioned REST endpoints, pagination, filtering, and OpenAPI documentation |
-| **Frontend** | Responsive UI, form validation, error boundaries, and accessible components |
-| **DevOps** | Docker Compose for local development, GitHub Actions CI/CD pipeline |
-| **Observability** | Structured logging, request tracing, and health/readiness endpoints |
-| **AI evaluation** | Documented benchmarks comparing AI-assisted vs. manual development metrics |
-| **E2E testing** | Playwright or similar browser tests for critical user flows |
-| **Deployment** | Production build pipeline and hosting configuration |
+### Phase 1 — Foundation
+
+- [ ] TypeScript migration and project tooling (ESLint, Prettier, Vitest)
+- [ ] Express API with health endpoint and Zod request validation
+- [ ] PostgreSQL + Prisma schema with initial migrations
+- [ ] Environment configuration via `.env.example`
+
+### Phase 2 — Core Application
+
+- [ ] React + Vite frontend with shared types in `src/shared/`
+- [ ] RESTful CRUD endpoints with consistent error handling
+- [ ] Unit and integration test coverage for API and services
+- [ ] Architecture decision records in `docs/`
+
+### Phase 3 — Quality and Collaboration
+
+- [ ] GitHub Actions CI pipeline (lint, test, build)
+- [ ] Docker Compose for local development
+- [ ] Pull request templates and contribution docs
+- [ ] AI-assisted development benchmarks and evaluation logs
+
+### Phase 4 — Production Readiness
+
+- [ ] Authentication (registration, login, JWT or sessions)
+- [ ] OpenAPI documentation and API versioning
+- [ ] E2E tests with Playwright
+- [ ] Structured logging, health/readiness endpoints, and deployment pipeline
 
 ## AI Assistant Guide
 
