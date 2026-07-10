@@ -1,0 +1,13 @@
+{
+  "name": "ai-capstone",
+  "version": "0.1.0",
+  "description": "AI-assisted software engineering capstone",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

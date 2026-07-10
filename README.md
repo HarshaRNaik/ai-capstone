@@ -18,6 +18,21 @@ The project documents the end-to-end lifecycle of building a production-style we
 | **Document engineering decisions** | Capture architecture choices, trade-offs, and AI interaction patterns in `docs/` for future reference. |
 | **Evaluate outcomes** | Compare velocity, defect rates, and code quality between AI-assisted and traditional development approaches. |
 
+## Features
+
+The project is in early scaffolding. Current and planned capabilities:
+
+| Status | Feature | Description |
+| --- | --- | --- |
+| ✅ | **Project foundation** | Repository structure, documentation, and a runnable Node.js entry point |
+| ✅ | **AI workflow guide** | [`CLAUDE.md`](CLAUDE.md) with coding conventions, commit standards, and assistant instructions |
+| 🔜 | **RESTful API** | Express backend with Zod-validated endpoints and consistent error responses |
+| 🔜 | **React frontend** | Vite-powered SPA with component-based UI and shared types |
+| 🔜 | **Database layer** | PostgreSQL persistence via Prisma with migration-based schema management |
+| 🔜 | **Automated testing** | Vitest unit/integration tests and React Testing Library component tests |
+| 🔜 | **Quality tooling** | ESLint, Prettier, and CI checks on every pull request |
+| 🔜 | **Engineering docs** | Architecture decision records (ADRs) and AI interaction logs in `docs/` |
+
 ## Tech Stack
 
 | Layer | Technology | Purpose |
@@ -36,8 +51,9 @@ The project documents the end-to-end lifecycle of building a production-style we
 
 - **Node.js** 20 or later ([nodejs.org](https://nodejs.org))
 - **npm** 10 or later (bundled with Node.js)
-- **PostgreSQL** 15+ (local install or Docker)
 - **Git** 2.40+
+
+> PostgreSQL and other stack dependencies will be required once the full application is scaffolded.
 
 ## Getting Started
 
@@ -48,59 +64,56 @@ git clone <repository-url>
 cd ai-capstone
 ```
 
-### 2. Install dependencies
+### 2. Run the application
 
 ```bash
-npm install
+npm start
 ```
 
-### 3. Configure environment variables
+Or run the entry point directly:
 
 ```bash
-cp .env.example .env
+node src/index.js
 ```
 
-Edit `.env` with your local database URL and any API keys. See `.env.example` for required variables. **Never commit `.env` files.**
+You should see:
 
-### 4. Set up the database
-
-```bash
-npm run db:migrate
 ```
-
-### 5. Start development servers
-
-```bash
-npm run dev
+AI Capstone application started.
+Node.js v20.x.x
+Ready for development.
 ```
-
-This starts the Express API and Vite dev server concurrently. Default ports are configured in `.env.example`.
 
 ## Available Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start client and server in development mode |
-| `npm run build` | Create a production build |
-| `npm run test` | Run the test suite |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format code with Prettier |
-| `npm run db:migrate` | Apply Prisma migrations |
+| `npm start` | Run the application entry point (`src/index.js`) |
+
+Additional scripts (`dev`, `build`, `test`, `lint`, `format`, `db:migrate`) will be added as the full stack is implemented.
 
 ## Project Structure
 
 ```
 ai-capstone/
 ├── src/
-│   ├── client/          # React frontend (components, hooks, pages, styles)
-│   ├── server/          # Express API (routes, controllers, middleware, services)
-│   └── shared/          # Types, constants, and utilities shared by client and server
-├── tests/               # Cross-cutting integration and E2E tests
-├── docs/                # Architecture decisions (ADRs) and design documents
-├── prisma/              # Database schema and migrations
+│   └── index.js         # Application entry point
+├── package.json         # Project metadata and scripts
 ├── CLAUDE.md            # AI assistant project guide
 ├── LICENSE              # MIT License
 └── README.md
+```
+
+Planned layout as the project grows:
+
+```
+src/
+├── client/              # React frontend (components, hooks, pages, styles)
+├── server/              # Express API (routes, controllers, middleware, services)
+└── shared/              # Types, constants, and utilities shared by client and server
+tests/                   # Cross-cutting integration and E2E tests
+docs/                    # Architecture decisions (ADRs) and design documents
+prisma/                  # Database schema and migrations
 ```
 
 ## Development Workflow
@@ -110,6 +123,53 @@ ai-capstone/
 3. **Validate** — Run `npm run lint` and `npm run test` locally before pushing.
 4. **Commit** — Follow [Conventional Commits](https://www.conventionalcommits.org/) (see `CLAUDE.md`).
 5. **Review** — Open a pull request with a clear summary and test plan.
+
+## Contributing
+
+Contributions are welcome. This project is designed as a learning capstone, so clear communication and small, reviewable changes are preferred.
+
+### Getting involved
+
+1. Fork the repository and clone your fork locally.
+2. Create a branch from `main` (e.g. `feature/add-health-endpoint`).
+3. Make your changes and verify the app runs with `npm start`.
+4. Push your branch and open a pull request against `main`.
+
+### Pull request guidelines
+
+- Keep PRs focused on a single logical change.
+- Write a clear summary explaining **what** changed and **why**.
+- Include a test plan (steps to verify the change works).
+- Follow [Conventional Commits](https://www.conventionalcommits.org/) for commit messages — see [`CLAUDE.md`](CLAUDE.md) for examples.
+- Review all AI-generated code before submitting; treat it as a draft, not finished work.
+
+### Code standards
+
+Read [`CLAUDE.md`](CLAUDE.md) before contributing. It covers TypeScript conventions, project layout, error handling, testing expectations, and AI assistant guidelines.
+
+### Reporting issues
+
+Open an issue with:
+
+- A clear title and description of the problem or proposal
+- Steps to reproduce (for bugs)
+- Expected vs. actual behavior
+- Your environment (OS, Node.js version)
+
+## Future Enhancements
+
+Planned improvements beyond the initial MVP:
+
+| Area | Enhancement |
+| --- | --- |
+| **Authentication** | User registration, login, and session or JWT-based auth |
+| **API design** | Versioned REST endpoints, pagination, filtering, and OpenAPI documentation |
+| **Frontend** | Responsive UI, form validation, error boundaries, and accessible components |
+| **DevOps** | Docker Compose for local development, GitHub Actions CI/CD pipeline |
+| **Observability** | Structured logging, request tracing, and health/readiness endpoints |
+| **AI evaluation** | Documented benchmarks comparing AI-assisted vs. manual development metrics |
+| **E2E testing** | Playwright or similar browser tests for critical user flows |
+| **Deployment** | Production build pipeline and hosting configuration |
 
 ## AI Assistant Guide
 
