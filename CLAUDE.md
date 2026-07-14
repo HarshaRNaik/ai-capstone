@@ -202,3 +202,14 @@ npm run lint         # ESLint check
 npm run format       # Prettier format
 npm run db:migrate   # Run Prisma migrations
 ```
+## Project Rules
+
+1. All forms must include input validation before allowing submission.
+
+2. Every input field must have a visible label and follow basic accessibility practices.
+
+3. AI-generated code must be reviewed and verified before being committed.
+
+4. Handle common edge cases such as empty fields and invalid email formats.
+
+5. Use clear and consistent HTML structure to improve readability and maintainability.
