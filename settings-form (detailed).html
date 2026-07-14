@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Settings</title>
+<style>
+  :root {
+    --color-bg: #F5F6F8;
+    --color-card: #FFFFFF;
+    --color-border: #E2E4E9;
+    --color-border-focus: #3454D1;
+    --color-text: #1A1D29;
+    --color-text-muted: #6B7280;
+    --color-accent: #3454D1;
+    --color-accent-soft: #EAEEFC;
+    --color-error: #C4342B;
+    --color-error-soft: #FBEAE9;
+    --color-success: #157A54;
+    --color-success-soft: #E7F5EF;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    font-family: var(--font-body);
+    color: var(--color-text);
+    padding: 32px 16px;
+  }
+
+  .settings-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(20, 22, 30, 0.04), 0 8px 24px rgba(20, 22, 30, 0.05);
+  }
+
+  /* Signature element: progress strip showing how many fields currently validate */
+  .settings-progress {
+    display: flex;
+    gap: 3px;
+    padding: 0;
+  }
+
+  .settings-progress__segment {
+    flex: 1;
+    height: 4px;
+    background: var(--color-border);
+    transition: background 0.25s ease;
+  }
+
+  .settings-progress__segment.is-complete {
+    background: var(--color-accent);
+  }
+
+  .settings-card__body {
+    padding: 32px 32px 28px;
+  }
+
+  .settings-card__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin: 0 0 6px;
+  }
+
+  .settings-card__title {
+    font-size: 22px;
+    font-weight: 650;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .settings-card__subtitle {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin: 0 0 28px;
+    line-height: 1.5;
+  }
+
+  .settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .settings-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .settings-field__label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--color-text);
+  }
+
+  .settings-field__hint {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    margin-left: 6px;
+  }
+
+  .settings-field__input {
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #FCFCFD;
+    color: var(--color-text);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  .settings-field__input:hover {
+    border-color: #C7CBD4;
+  }
+
+  .settings-field__input:focus {
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    background: #FFFFFF;
+  }
+
+  .settings-field__input.is-invalid {
+    border-color: var(--color-error);
+    background: var(--color-error-soft);
+  }
+
+  .settings-field__input.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(196, 52, 43, 0.12);
+  }
+
+  .settings-field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--color-error);
+    margin-top: 6px;
+    min-height: 0;
+    line-height: 1.4;
+  }
+
+  .settings-field__error:empty {
+    margin-top: 0;
+  }
+
+  .settings-field__error::before {
+    content: "";
+  }
+
+  .settings-field__error:not(:empty)::before {
+    content: "⚠";
+    flex-shrink: 0;
+  }
+
+  .settings-submit {
+    margin-top: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+
+  .settings-submit:hover:not(:disabled) {
+    background: #2A44B5;
+  }
+
+  .settings-submit:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .settings-submit:disabled {
+    background: #C7CBD4;
+    cursor: not-allowed;
+  }
+
+  .settings-submit:focus-visible,
+  .settings-field__input:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .settings-success {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--color-success-soft);
+    color: var(--color-success);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .settings-success[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="settings-card">
+  <div class="settings-progress" aria-hidden="true">
+    <span class="settings-progress__segment" data-segment="fullName"></span>
+    <span class="settings-progress__segment" data-segment="email"></span>
+    <span class="settings-progress__segment" data-segment="age"></span>
+  </div>
+
+  <div class="settings-card__body">
+    <p class="settings-card__eyebrow">Account</p>
+    <h1 class="settings-card__title">Settings</h1>
+    <p class="settings-card__subtitle">Update your profile details. Changes are saved to your account once every field checks out.</p>
+
+    <form class="settings-form" id="settingsForm" novalidate>
+
+      <div class="settings-field">
+        <label class="settings-field__label" for="fullName">Full name</label>
+        <input
+          class="settings-field__input"
+          type="text"
+          id="fullName"
+          name="fullName"
+          autocomplete="name"
+          aria-describedby="fullNameError"
+          aria-invalid="false"
+        >
+        <p class="settings-field__error" id="fullNameError" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-field__label" for="email">Email address</label>
+        <input
+          class="settings-field__input"
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          aria-describedby="emailError"
+          aria-invalid="false"
+        >
+        <p class="settings-field__error" id="emailError" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-field__label" for="age">Age <span class="settings-field__hint">18–100</span></label>
+        <input
+          class="settings-field__input"
+          type="number"
+          id="age"
+          name="age"
+          autocomplete="off"
+          aria-describedby="ageError"
+          aria-invalid="false"
+        >
+        <p class="settings-field__error" id="ageError" role="alert" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" class="settings-submit" id="submitButton" disabled>
+        Save changes
+      </button>
+
+      <p class="settings-success" id="successMessage" role="status" aria-live="polite" hidden>
+        ✓ Settings saved successfully.
+      </p>
+    </form>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Config: one validator per field, each returns an error string or "" ----------
+  const validators = {
+    fullName: function (value) {
+      const trimmed = value.trim();
+      if (trimmed.length === 0) return "Full name is required.";
+      return "";
+    },
+    email: function (value) {
+      const trimmed = value.trim();
+      if (trimmed.length === 0) return "Email address is required.";
+      // Practical email pattern: local@domain.tld
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(trimmed)) return "Enter a valid email address.";
+      return "";
+    },
+    age: function (value) {
+      const trimmed = value.trim();
+      if (trimmed.length === 0) return "Age is required.";
+      if (!/^\d+$/.test(trimmed)) return "Age must be a whole number.";
+      const numericAge = Number(trimmed);
+      if (numericAge < 18 || numericAge > 100) return "Age must be between 18 and 100.";
+      return "";
+    }
+  };
+
+  // ---------- DOM references ----------
+  const form = document.getElementById("settingsForm");
+  const submitButton = document.getElementById("submitButton");
+  const successMessage = document.getElementById("successMessage");
+
+  const fields = ["fullName", "email", "age"].map(function (name) {
+    return {
+      name: name,
+      input: document.getElementById(name),
+      errorEl: document.getElementById(name + "Error"),
+      progressSegment: document.querySelector('[data-segment="' + name + '"]')
+    };
+  });
+
+  // ---------- Core validation logic ----------
+  function validateField(field) {
+    const message = validators[field.name](field.input.value);
+    const isValid = message === "";
+
+    field.errorEl.textContent = message;
+    field.input.classList.toggle("is-invalid", !isValid);
+    field.input.setAttribute("aria-invalid", String(!isValid));
+    field.progressSegment.classList.toggle("is-complete", isValid);
+
+    return isValid;
+  }
+
+  function validateAll() {
+    // .map (not .every) so every field's error state updates, not just the first failure
+    const results = fields.map(validateField);
+    return results.every(Boolean);
+  }
+
+  function updateSubmitState() {
+    const allValid = fields.every(function (field) {
+      return validators[field.name](field.input.value) === "";
+    });
+    submitButton.disabled = !allValid;
+    return allValid;
+  }
+
+  // ---------- Event wiring ----------
+  fields.forEach(function (field) {
+    field.input.addEventListener("input", function () {
+      // Hide a prior success message as soon as the user edits anything again
+      successMessage.hidden = true;
+      validateField(field);
+      updateSubmitState();
+    });
+
+    field.input.addEventListener("blur", function () {
+      validateField(field);
+      updateSubmitState();
+    });
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const isFormValid = validateAll();
+    updateSubmitState();
+
+    if (!isFormValid) {
+      // Keep entered values; move focus to first invalid field for accessibility.
+      const firstInvalid = fields.find(function (field) {
+        return field.input.classList.contains("is-invalid");
+      });
+      if (firstInvalid) firstInvalid.input.focus();
+      return;
+    }
+
+    successMessage.hidden = false;
+  });
+
+  // ---------- Initial state ----------
+  updateSubmitState();
+})();
+</script>
+
+</body>
+</html>
