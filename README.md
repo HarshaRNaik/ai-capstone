@@ -8,6 +8,16 @@ This capstone explores a practical question: **how can AI tools accelerate devel
 
 The project documents the end-to-end lifecycle of building a production-style web application with human–AI collaboration. Every phase — architecture decisions, feature implementation, test coverage, and code review — is designed to be observable, reproducible, and evaluable.
 
+## Case Studies & Research
+
+This capstone includes research exploring how AI coding assistants work. The case studies document methodology, findings, and practical insights for developers.
+
+- **[Prompt Engineering Capstone: How Prompt Quality Affects AI-Generated Code](./CASE_STUDY.md)**
+  - Comparative analysis of vague vs. detailed prompts across Claude and ChatGPT
+  - Tests validation, accessibility, error handling, and user feedback
+  - Demonstrates rigorous methodology for evaluating AI tools
+  - Branches: [`vague-version`](../../tree/vague-version) | [`detailed-version`](../../tree/detailed-version)
+
 ## Goals
 
 | Goal | Description |
