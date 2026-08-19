@@ -5,6 +5,7 @@ const navigationItems = [
   { name: "Tasks", href: "/tasks" },
   { name: "Calendar", href: "/calendar" },
   { name: "Notes", href: "/notes" },
+  { name: "AI Assistant", href: "/ai-assistant" },
   { name: "Settings", href: "/settings" },
   { name: "Health", href: "/health" },
 ];
